@@ -22,12 +22,19 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
-    - name: Run Tests
+    - name: Run JUnit 5 Unit Tests (Y3)
       run: mvn clean test
 
-    - name: Upload Test Report
+    - name: Run TestNG Smoke Suite (Y4)
+      env:
+        CI: 'true'
+      run: mvn test -Ptestng -Dgroups=smoke
+
+    - name: Upload Test Report & Screenshots
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: test-reports
-        path: target/surefire-reports/
+        name: test-execution-results
+        path: |
+          target/surefire-reports/
+          screenshots/

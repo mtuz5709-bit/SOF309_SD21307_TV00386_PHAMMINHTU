@@ -80,8 +80,17 @@ public class SeleniumLoginTestNG {
                 "URL tìm kiếm phải chứa tham số keyword=ATK");
     }
 
+    @Test(groups = {"ui", "regression"}, dependsOnMethods = {"testLoginUiDataDriven"},
+            description = "TC_NG_UI_REG_01: Đăng ký trùng email trên UI hiển thị thông báo lỗi")
+    public void testRegisterDuplicateEmailUi() {
+        driver.get(getBaseUrl() + "/register");
+        registerPage.register("Phạm Minh Tu", "admin@titangear.vn", "0912345678", "Titan@123");
+        Assert.assertTrue(registerPage.getErrorMessage().contains("Email đã được sử dụng"),
+                "Đăng ký trùng email phải giữ lại trang /register và báo lỗi");
+    }
+
     @Test(groups = {"screenshot-demo"},
-            description = "Demo ITestListener tự động chụp ảnh màn hình vào screenshots/ khi test fail")
+            description = "TC_NG_UI_DEMO_01: Demo ITestListener tự động chụp ảnh màn hình vào screenshots/ khi test fail")
     public void testChupAnhManHinhKhiFailDemo() {
         String html = """
                 <!DOCTYPE html>

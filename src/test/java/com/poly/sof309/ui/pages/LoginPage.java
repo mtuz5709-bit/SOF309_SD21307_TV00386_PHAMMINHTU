@@ -13,7 +13,6 @@ import java.time.Duration;
  * Sử dụng WebDriverWait thay vì Thread.sleep().
  */
 public class LoginPage {
-    private final WebDriver driver;
     private final WebDriverWait wait;
 
     private final By txtUsername = By.name("username");
@@ -23,7 +22,6 @@ public class LoginPage {
     private final By lblSuccessMessage = By.cssSelector(".auth-success");
 
     public LoginPage(WebDriver driver) {
-        this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 

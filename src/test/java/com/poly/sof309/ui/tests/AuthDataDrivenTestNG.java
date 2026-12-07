@@ -112,7 +112,7 @@ public class AuthDataDrivenTestNG {
     }
 
     @Test(groups = {"smoke"}, dataProvider = "loginAccounts",
-            description = "Data-Driven TestNG: kiểm thử lặp nhiều bộ tài khoản đăng nhập")
+            description = "TC_NG_LOGIN_01: Data-Driven TestNG kiểm thử lặp nhiều bộ tài khoản đăng nhập")
     public void testDangNhapNhieuTaiKhoan(
             String email, String rawPassword, boolean expectSuccess, String expectedDetail) {
         if (expectSuccess) {
@@ -128,7 +128,7 @@ public class AuthDataDrivenTestNG {
     }
 
     @Test(groups = {"smoke"},
-            description = "Đăng ký tài khoản mới hợp lệ -> lưu vào danh sách và lấy ngược đối chiếu")
+            description = "TC_NG_REG_01: Đăng ký tài khoản mới hợp lệ -> lưu vào danh sách và lấy ngược đối chiếu")
     public void testDangKyTaiKhoanMoi() {
         User newUser = new User();
         newUser.setFullName("Nguyễn Văn An");
@@ -147,7 +147,7 @@ public class AuthDataDrivenTestNG {
     }
 
     @Test(groups = {"regression"}, dependsOnMethods = {"testDangKyTaiKhoanMoi"},
-            description = "dependsOnMethods: Chỉ chạy đăng nhập sau khi testDangKyTaiKhoanMoi thành công")
+            description = "TC_NG_FLOW_01 (dependsOnMethods): Chỉ chạy đăng nhập sau khi testDangKyTaiKhoanMoi thành công")
     public void testDangNhapTaiKhoanVuaDangKy() {
         User loggedIn = userService.login("vanan.testng@titangear.vn", "Gear@2026");
 
@@ -157,7 +157,7 @@ public class AuthDataDrivenTestNG {
     }
 
     @Test(groups = {"regression"}, dependsOnMethods = {"testDangKyTaiKhoanMoi"},
-            description = "dependsOnMethods: Đăng ký lại đúng email vừa tạo phải bị chặn trùng lặp")
+            description = "TC_NG_DUP_01 (dependsOnMethods): Đăng ký lại đúng email vừa tạo phải bị chặn trùng lặp")
     public void testDangKyTrungEmailBiChan() {
         User dupUser = new User();
         dupUser.setFullName("Nguyễn Văn An Trùng");
